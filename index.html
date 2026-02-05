@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengu // Security Researcher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Fira+Code:wght@400;500&display=swap');
+
+        :root {
+            --purple-primary: #8b5cf6;
+            --purple-dark: #4c1d95;
+            --bg-dark: #0a0a0c;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'Fira Code', monospace; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .purple-glow {
+            text-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+        }
+
+        .vulnerability-alert {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { border-color: rgba(139, 92, 246, 0.2); }
+            50% { border-color: rgba(239, 68, 68, 0.8); box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+            100% { border-color: rgba(139, 92, 246, 0.2); }
+        }
+
+        canvas#three-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D Background -->
+    <canvas id="three-bg"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center glass border-b border-purple-500/20">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-purple-500 rounded-lg rotate-45 flex items-center justify-center">
+                <span class="text-white font-bold -rotate-45">P</span>
+            </div>
+            <span class="text-xl font-bold tracking-tighter purple-glow">PENGU.EXE</span>
+        </div>
+        <div class="hidden md:flex gap-8 mono text-sm">
+            <a href="#home" class="hover:text-purple-400 transition-colors uppercase tracking-widest">01. Home</a>
+            <a href="#projects" class="hover:text-purple-400 transition-colors uppercase tracking-widest">02. Projects</a>
+            <a href="#certs" class="hover:text-purple-400 transition-colors uppercase tracking-widest">03. Certs</a>
+            <a href="#blog" class="hover:text-purple-400 transition-colors uppercase tracking-widest">04. Blog</a>
+            <a href="#security-lab" class="hover:text-red-400 transition-colors uppercase tracking-widest text-red-500">05. Vulnerabilities</a>
+        </div>
+        <button onclick="toggleLab()" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded text-xs mono font-bold transition-all">
+            SCAN_SITE
+        </button>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center px-6 relative">
+        <div class="max-w-4xl text-center">
+            <h2 class="mono text-purple-400 mb-4 opacity-0" id="hero-tagline">> Initializing Security Researcher...</h2>
+            <h1 class="text-7xl md:text-9xl font-bold mb-6 tracking-tighter opacity-0" id="hero-title">
+                PENGU<span class="text-purple-500">_</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10 section-reveal">
+                Defending the digital perimeter through offensive research, cloud security, and architecture hardening.
+            </p>
+            <div class="flex gap-4 justify-center section-reveal">
+                <a href="#projects" class="bg-white text-black px-8 py-4 font-bold hover:bg-purple-500 hover:text-white transition-all">VIEW_REPORTS</a>
+                <a href="#contact" class="border border-white/20 px-8 py-4 font-bold hover:border-purple-500 transition-all">CONNECT</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. PROJECTS SECTION -->
+    <section id="projects" class="py-24 px-6 max-w-7xl mx-auto">
+        <h3 class="text-4xl font-bold mb-16 flex items-center gap-4">
+            <span class="text-purple-500 mono text-xl">02.</span> FEATURED_WORK
+        </h3>
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Project 1 -->
+            <div class="glass p-8 rounded-2xl group hover:border-purple-500/50 transition-all section-reveal">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="p-3 bg-purple-500/10 rounded-lg text-purple-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <span class="mono text-xs text-gray-500">2024</span>
+                </div>
+                <h4 class="text-2xl font-bold mb-4 group-hover:text-purple-400 transition-colors">AegisGuard SIEM</h4>
+                <p class="text-gray-400 mb-6">A custom log aggregation and threat detection system using machine learning to identify lateral movement patterns.</p>
+                <div class="flex gap-3 mono text-xs text-purple-300">
+                    <span>Python</span> <span>Elasticsearch</span> <span>Docker</span>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="glass p-8 rounded-2xl group hover:border-purple-500/50 transition-all section-reveal">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="p-3 bg-purple-500/10 rounded-lg text-purple-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                    </div>
+                    <span class="mono text-xs text-gray-500">2023</span>
+                </div>
+                <h4 class="text-2xl font-bold mb-4 group-hover:text-purple-400 transition-colors">OWASP_AutoScan</h4>
+                <p class="text-gray-400 mb-6">Automated web vulnerability scanner focusing on broken access control and business logic flaws.</p>
+                <div class="flex gap-3 mono text-xs text-purple-300">
+                    <span>Golang</span> <span>Webhooks</span> <span>React</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CERTIFICATIONS SECTION -->
+    <section id="certs" class="py-24 bg-white/5 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h3 class="text-4xl font-bold mb-16 flex items-center gap-4">
+                <span class="text-purple-500 mono text-xl">03.</span> VALIDATED_SKILLS
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="glass p-6 text-center rounded-xl section-reveal">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h5 class="font-bold">OSCP</h5>
+                    <p class="text-xs text-gray-500 uppercase mt-2">Offensive Security</p>
+                </div>
+                <div class="glass p-6 text-center rounded-xl section-reveal">
+                    <div class="text-4xl mb-4">☁️</div>
+                    <h5 class="font-bold">AWS Security</h5>
+                    <p class="text-xs text-gray-500 uppercase mt-2">Specialty</p>
+                </div>
+                <div class="glass p-6 text-center rounded-xl section-reveal">
+                    <div class="text-4xl mb-4">🔍</div>
+                    <h5 class="font-bold">CISSP</h5>
+                    <p class="text-xs text-gray-500 uppercase mt-2">(In Progress)</p>
+                </div>
+                <div class="glass p-6 text-center rounded-xl section-reveal">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h5 class="font-bold">eWPTX</h5>
+                    <p class="text-xs text-gray-500 uppercase mt-2">Web Pentesting</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BLOG SECTION -->
+    <section id="blog" class="py-24 px-6 max-w-7xl mx-auto">
+        <h3 class="text-4xl font-bold mb-16 flex items-center gap-4">
+            <span class="text-purple-500 mono text-xl">04.</span> RECENT_WRITEUPS
+        </h3>
+        <div class="space-y-6">
+            <div class="group flex flex-col md:flex-row justify-between items-start md:items-center p-6 border-b border-white/10 hover:bg-white/5 transition-all cursor-pointer section-reveal">
+                <div>
+                    <span class="text-purple-500 mono text-sm">FEB 2024</span>
+                    <h4 class="text-2xl font-bold mt-1">Bypassing Modern WAFs with Unicode Confusion</h4>
+                </div>
+                <button class="mt-4 md:mt-0 text-gray-500 group-hover:text-white transition-colors">READ_FULL_REPORT -></button>
+            </div>
+            <div class="group flex flex-col md:flex-row justify-between items-start md:items-center p-6 border-b border-white/10 hover:bg-white/5 transition-all cursor-pointer section-reveal">
+                <div>
+                    <span class="text-purple-500 mono text-sm">JAN 2024</span>
+                    <h4 class="text-2xl font-bold mt-1">Exploiting Logic Flaws in Multi-Tenant SaaS</h4>
+                </div>
+                <button class="mt-4 md:mt-0 text-gray-500 group-hover:text-white transition-colors">READ_FULL_REPORT -></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECURITY LAB (VULNERABLE SECTION) -->
+    <section id="security-lab" class="py-24 px-6 bg-purple-900/10">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block p-2 px-4 rounded-full bg-red-500/20 text-red-500 mono text-xs mb-6 border border-red-500/50 uppercase tracking-widest">
+                Environment: Insecure_By_Design
+            </div>
+            <h3 class="text-5xl font-bold mb-6">Security Researcher Playground</h3>
+            <p class="text-gray-400 mb-12">I've intentionally left vulnerabilities in this section. Can you find them?</p>
+            
+            <div class="grid md:grid-cols-2 gap-12 text-left">
+                <!-- XSS Challenge -->
+                <div class="glass p-8 rounded-2xl border-dashed border-2 border-purple-500/30">
+                    <h5 class="mono text-purple-400 mb-4 font-bold"># Vulnerability: DOM XSS</h5>
+                    <p class="text-sm text-gray-500 mb-6">Enter your name to "log in" to the playground. (Hint: Try `<script>alert(1)</script>`) </p>
+                    <div class="space-y-4">
+                        <input id="xss-input" type="text" placeholder="Enter session name..." class="w-full bg-black/50 border border-purple-500/30 p-3 rounded mono text-sm focus:outline-none focus:border-red-500 transition-all">
+                        <button onclick="executeXSS()" class="w-full bg-white text-black font-bold py-2 rounded">LOGIN</button>
+                        <div id="xss-output" class="p-4 bg-black/50 rounded min-h-[50px] mono text-xs text-gray-400">
+                            Session Status: Idle
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SQLi Challenge -->
+                <div class="glass p-8 rounded-2xl border-dashed border-2 border-purple-500/30">
+                    <h5 class="mono text-purple-400 mb-4 font-bold"># Vulnerability: Blind SQLi</h5>
+                    <p class="text-sm text-gray-500 mb-6">Search user ID. (Hint: `' OR 1=1 --`) </p>
+                    <div class="space-y-4">
+                        <input id="sqli-input" type="text" placeholder="Search ID: 101" class="w-full bg-black/50 border border-purple-500/30 p-3 rounded mono text-sm focus:outline-none focus:border-red-500 transition-all">
+                        <button onclick="executeSQLi()" class="w-full border border-white font-bold py-2 rounded">QUERY_DATABASE</button>
+                        <div id="sqli-output" class="p-4 bg-black/50 rounded min-h-[50px] mono text-xs text-green-500 border border-green-500/20">
+                            [SYSTEM] Ready for query...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/5 text-center">
+        <p class="mono text-gray-500 text-xs">
+            © 2024 PENGU_SECURITY // BUILD_v0.4.2-STABLE <br>
+            <span class="text-[8px] mt-4 block opacity-20">FLAG{Y0U_F0UND_TH3_S0URC3_FL4G}</span>
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Three.js 3D Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({
+            canvas: document.querySelector('#three-bg'),
+            antialias: true,
+            alpha: true
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Create 3D Objects (Abstract Geometry)
+        const geometry = new THREE.IcosahedronGeometry(1, 1);
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 2000;
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for(let i=0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 10;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        const material = new THREE.PointsMaterial({
+            size: 0.005,
+            color: 0x8b5cf6,
+            transparent: true,
+            opacity: 0.8
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, material);
+        scene.add(particlesMesh);
+
+        camera.position.z = 3;
+
+        // Animation Loop
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = event.clientX;
+            mouseY = event.clientY;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particlesMesh.rotation.y += 0.001;
+            
+            const targetX = (mouseX / window.innerWidth - 0.5) * 0.5;
+            const targetY = (mouseY / window.innerHeight - 0.5) * 0.5;
+            
+            particlesMesh.rotation.x += 0.1 * (targetY - particlesMesh.rotation.x);
+            particlesMesh.rotation.y += 0.1 * (targetX - particlesMesh.rotation.y);
+            
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // 2. GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.addEventListener('load', () => {
+            gsap.to("#hero-title", { opacity: 1, y: 0, duration: 1.5, ease: "power4.out" });
+            gsap.to("#hero-tagline", { opacity: 1, duration: 1, delay: 0.5 });
+            
+            // Reveal sections on scroll
+            gsap.utils.toArray('.section-reveal').forEach(el => {
+                gsap.to(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none none"
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+        });
+
+        // 3. Security Lab Functions (The "Vulnerabilities")
+        
+        function toggleLab() {
+            const lab = document.getElementById('security-lab');
+            lab.scrollIntoView({ behavior: 'smooth' });
+            lab.classList.add('vulnerability-alert');
+            console.log("%c [SECURITY_SCAN] Vulnerabilities found in /#security-lab", "color: red; font-weight: bold; font-size: 20px;");
+            console.log("Hint: Try navigating to /#admin or manipulating the search queries.");
+        }
+
+        // VULNERABILITY 1: DOM XSS
+        function executeXSS() {
+            const input = document.getElementById('xss-input').value;
+            const output = document.getElementById('xss-output');
+            
+            // INTENTIONAL VULNERABILITY: Using innerHTML instead of textContent
+            output.innerHTML = "Logged in as: " + input;
+            
+            if(input.includes('<script>')) {
+                // We simulate the effect for the user since real scripts in innerHTML often don't execute
+                // But this demonstrates the concept.
+                output.style.color = "red";
+                output.innerHTML += "<br><span class='text-red-500 font-bold'>[!] ALERT: SCRIPT EXECUTION DETECTED</span>";
+            }
+        }
+
+        // VULNERABILITY 2: Blind SQLi Visualizer
+        function executeSQLi() {
+            const input = document.getElementById('sqli-input').value;
+            const output = document.getElementById('sqli-output');
+            
+            output.innerHTML = "[SYSTEM] Executing: `SELECT * FROM users WHERE id = '" + input + "'`...";
+            
+            setTimeout(() => {
+                if(input.includes("' OR 1=1")) {
+                    output.innerHTML = "[SUCCESS] Welcome Admin! Dumping table: users... <br><br> ID | USER | HASH <br> 0 | PENGU | $2a$12$K... <br> 1 | GUEST | $2a$12$R...";
+                    output.classList.remove('text-green-500');
+                    output.classList.add('text-red-500');
+                } else {
+                    output.innerHTML = "[ERROR] User not found or syntax error in query.";
+                }
+            }, 800);
+        }
+
+        // Resize handling
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Hidden Console Flag
+        console.log("%c FLAG{C0NS0L3_C0MM4ND3R_P3NGU}", "color: #8b5cf6; background: #222; padding: 10px; border-radius: 5px;");
+
+    </script>
+</body>
+</html>
